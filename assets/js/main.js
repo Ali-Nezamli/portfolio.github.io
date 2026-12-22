@@ -226,11 +226,15 @@
         $('#modalImg').src = img.src;
         $('#modalImg').alt = img.alt;
         $('#modalIndex').textContent = `Project ${card.querySelector('.project-index').textContent}`;
-        $('#modalTitle').textContent = card.querySelector('.project-title').textContent;
+        // First text node only, so a "Latest" badge isn't part of the title
+        $('#modalTitle').textContent = card.querySelector('.project-title').firstChild.textContent.trim();
         $('#modalDesc').textContent = card.querySelector('.project-desc').textContent;
         $('#modalTags').innerHTML = card.querySelector('.project-tags').innerHTML;
-        $('#modalIos').href = card.dataset.ios;
-        $('#modalAndroid').href = card.dataset.android;
+        // Some apps are only on one store
+        [['#modalIos', card.dataset.ios], ['#modalAndroid', card.dataset.android]].forEach(([sel, url]) => {
+            $(sel).href = url || '#';
+            $(sel).hidden = !url;
+        });
     };
 
     const openModal = i => {
