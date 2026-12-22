@@ -2,1988 +2,549 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Ali Nezamli - Senior Flutter Developer Portfolio">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Ali Nezamli — Senior Mobile Developer</title>
+    <meta name="description" content="Ali Nezamli — Senior Mobile Developer (Flutter & iOS / SwiftUI) based in Dubai. 10+ production apps shipped to the App Store and Google Play.">
     <meta name="author" content="Ali Nezamli">
-    <title>Ali Nezamli's Portfolio</title>
-    <!-- Fonts -->
+    <meta name="theme-color" content="#06060b">
+    <meta property="og:title" content="Ali Nezamli — Senior Mobile Developer">
+    <meta property="og:description" content="Flutter & native iOS developer crafting fast, beautiful mobile apps.">
+    <meta property="og:image" content="assets/imgs/opt/avatar.png">
+    <link rel="icon" href="assets/imgs/opt/avatar.png">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
-    <!-- Font Icons -->
-    <link rel="stylesheet" href="assets/vendors/themify-icons/css/themify-icons.css">
-    <!-- Bootstrap -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css">
-
-    <style>
-        :root {
-            --primary: #6366f1;
-            --primary-dark: #4f46e5;
-            --primary-light: #818cf8;
-            --secondary: #0ea5e9;
-            --accent: #f43f5e;
-            --dark: #0f172a;
-            --dark-light: #1e293b;
-            --gray: #64748b;
-            --gray-light: #94a3b8;
-            --light: #f1f5f9;
-            --white: #ffffff;
-            --gradient-primary: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #d946ef 100%);
-            --gradient-secondary: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
-            --gradient-dark: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
-            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-            --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-            --shadow-md: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-            --shadow-lg: 0 25px 50px -12px rgb(0 0 0 / 0.25);
-            --shadow-glow: 0 0 40px rgba(99, 102, 241, 0.3);
-        }
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background-color: var(--dark);
-            color: var(--light);
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        /* Animated Background */
-        .bg-animated {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: -1;
-            background: var(--gradient-dark);
-            overflow: hidden;
-        }
-
-        .bg-animated::before {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 50%);
-            animation: pulse 15s ease-in-out infinite;
-        }
-
-        .bg-animated::after {
-            content: '';
-            position: absolute;
-            top: 50%;
-            right: -25%;
-            width: 50%;
-            height: 50%;
-            background: radial-gradient(circle, rgba(14, 165, 233, 0.08) 0%, transparent 50%);
-            animation: pulse 20s ease-in-out infinite reverse;
-        }
-
-        @keyframes pulse {
-            0%, 100% { transform: translate(0, 0) scale(1); }
-            50% { transform: translate(5%, 5%) scale(1.1); }
-        }
-
-        /* Hero Section */
-        .hero {
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            position: relative;
-            padding: 2rem;
-            overflow: hidden;
-        }
-
-        /* Animated Hero Background */
-        .hero-bg {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-            z-index: 0;
-        }
-
-        .hero-bg .orb {
-            position: absolute;
-            border-radius: 50%;
-            filter: blur(80px);
-            opacity: 0.6;
-            animation: float 20s ease-in-out infinite;
-        }
-
-        .hero-bg .orb-1 {
-            width: 600px;
-            height: 600px;
-            background: linear-gradient(135deg, rgba(99, 102, 241, 0.4) 0%, rgba(139, 92, 246, 0.3) 100%);
-            top: -20%;
-            left: -10%;
-            animation-delay: 0s;
-        }
-
-        .hero-bg .orb-2 {
-            width: 500px;
-            height: 500px;
-            background: linear-gradient(135deg, rgba(217, 70, 239, 0.3) 0%, rgba(99, 102, 241, 0.2) 100%);
-            bottom: -15%;
-            right: -10%;
-            animation-delay: -5s;
-            animation-duration: 25s;
-        }
-
-        .hero-bg .orb-3 {
-            width: 400px;
-            height: 400px;
-            background: linear-gradient(135deg, rgba(14, 165, 233, 0.3) 0%, rgba(99, 102, 241, 0.2) 100%);
-            top: 40%;
-            right: 20%;
-            animation-delay: -10s;
-            animation-duration: 30s;
-        }
-
-        .hero-bg .orb-4 {
-            width: 300px;
-            height: 300px;
-            background: linear-gradient(135deg, rgba(139, 92, 246, 0.4) 0%, rgba(217, 70, 239, 0.2) 100%);
-            bottom: 30%;
-            left: 10%;
-            animation-delay: -15s;
-            animation-duration: 22s;
-        }
-
-        @keyframes float {
-            0%, 100% {
-                transform: translate(0, 0) rotate(0deg) scale(1);
-            }
-            25% {
-                transform: translate(30px, -30px) rotate(5deg) scale(1.05);
-            }
-            50% {
-                transform: translate(-20px, 20px) rotate(-5deg) scale(0.95);
-            }
-            75% {
-                transform: translate(-30px, -20px) rotate(3deg) scale(1.02);
-            }
-        }
-
-        /* Grid Pattern */
-        .hero-grid {
-            position: absolute;
-            inset: 0;
-            background-image:
-                linear-gradient(rgba(99, 102, 241, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(99, 102, 241, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
-            -webkit-mask-image: radial-gradient(ellipse at center, black 0%, transparent 70%);
-        }
-
-        /* Floating Particles */
-        .hero-particles {
-            position: absolute;
-            inset: 0;
-            overflow: hidden;
-        }
-
-        .particle {
-            position: absolute;
-            width: 4px;
-            height: 4px;
-            background: var(--primary-light);
-            border-radius: 50%;
-            opacity: 0;
-            animation: particleFloat 8s ease-in-out infinite;
-        }
-
-        .particle:nth-child(1) { left: 10%; animation-delay: 0s; }
-        .particle:nth-child(2) { left: 20%; animation-delay: 1s; }
-        .particle:nth-child(3) { left: 30%; animation-delay: 2s; }
-        .particle:nth-child(4) { left: 40%; animation-delay: 3s; }
-        .particle:nth-child(5) { left: 50%; animation-delay: 4s; }
-        .particle:nth-child(6) { left: 60%; animation-delay: 5s; }
-        .particle:nth-child(7) { left: 70%; animation-delay: 6s; }
-        .particle:nth-child(8) { left: 80%; animation-delay: 7s; }
-        .particle:nth-child(9) { left: 90%; animation-delay: 0.5s; }
-        .particle:nth-child(10) { left: 15%; animation-delay: 1.5s; }
-        .particle:nth-child(11) { left: 25%; animation-delay: 2.5s; }
-        .particle:nth-child(12) { left: 35%; animation-delay: 3.5s; }
-        .particle:nth-child(13) { left: 45%; animation-delay: 4.5s; }
-        .particle:nth-child(14) { left: 55%; animation-delay: 5.5s; }
-        .particle:nth-child(15) { left: 65%; animation-delay: 6.5s; }
-        .particle:nth-child(16) { left: 75%; animation-delay: 7.5s; }
-        .particle:nth-child(17) { left: 85%; animation-delay: 0.8s; }
-        .particle:nth-child(18) { left: 95%; animation-delay: 1.8s; }
-        .particle:nth-child(19) { left: 5%; animation-delay: 2.8s; }
-        .particle:nth-child(20) { left: 12%; animation-delay: 3.8s; }
-
-        @keyframes particleFloat {
-            0% {
-                transform: translateY(100vh) scale(0);
-                opacity: 0;
-            }
-            10% {
-                opacity: 0.8;
-            }
-            90% {
-                opacity: 0.8;
-            }
-            100% {
-                transform: translateY(-100px) scale(1);
-                opacity: 0;
-            }
-        }
-
-        /* Glowing Ring */
-        .hero-ring {
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            transform: translate(-50%, -50%);
-            width: 800px;
-            height: 800px;
-            border-radius: 50%;
-            border: 1px solid rgba(99, 102, 241, 0.1);
-            animation: ringPulse 4s ease-in-out infinite;
-        }
-
-        .hero-ring::before {
-            content: '';
-            position: absolute;
-            inset: 60px;
-            border-radius: 50%;
-            border: 1px solid rgba(139, 92, 246, 0.08);
-            animation: ringPulse 4s ease-in-out infinite reverse;
-        }
-
-        .hero-ring::after {
-            content: '';
-            position: absolute;
-            inset: 120px;
-            border-radius: 50%;
-            border: 1px solid rgba(217, 70, 239, 0.06);
-            animation: ringPulse 5s ease-in-out infinite;
-        }
-
-        @keyframes ringPulse {
-            0%, 100% {
-                transform: scale(1);
-                opacity: 0.5;
-            }
-            50% {
-                transform: scale(1.05);
-                opacity: 0.8;
-            }
-        }
-
-        /* Shooting Stars */
-        .shooting-star {
-            position: absolute;
-            width: 100px;
-            height: 2px;
-            background: linear-gradient(90deg, var(--primary-light), transparent);
-            border-radius: 50%;
-            animation: shoot 3s ease-in-out infinite;
-            opacity: 0;
-        }
-
-        .shooting-star:nth-child(1) {
-            top: 20%;
-            left: 0;
-            animation-delay: 0s;
-        }
-
-        .shooting-star:nth-child(2) {
-            top: 40%;
-            left: 20%;
-            animation-delay: 2s;
-        }
-
-        .shooting-star:nth-child(3) {
-            top: 10%;
-            left: 60%;
-            animation-delay: 4s;
-        }
-
-        @keyframes shoot {
-            0% {
-                transform: translateX(0) translateY(0) rotate(-45deg);
-                opacity: 0;
-            }
-            5% {
-                opacity: 1;
-            }
-            20% {
-                transform: translateX(300px) translateY(300px) rotate(-45deg);
-                opacity: 0;
-            }
-            100% {
-                opacity: 0;
-            }
-        }
-
-        .hero-content {
-            text-align: center;
-            max-width: 900px;
-            position: relative;
-            z-index: 1;
-        }
-
-        .hero-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            padding: 0.5rem 1.25rem;
-            border-radius: 50px;
-            font-size: 0.875rem;
-            color: var(--primary-light);
-            margin-bottom: 1.5rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .hero-badge::before {
-            content: '';
-            width: 8px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 50%;
-            animation: blink 2s ease-in-out infinite;
-        }
-
-        @keyframes blink {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.3; }
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 8vw, 5rem);
-            font-weight: 800;
-            background: var(--gradient-primary);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1rem;
-            line-height: 1.1;
-        }
-
-        .hero-subtitle {
-            font-size: clamp(1.25rem, 3vw, 1.75rem);
-            color: var(--gray-light);
-            font-weight: 400;
-            margin-bottom: 2rem;
-        }
-
-        .hero-cta {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn-primary-custom {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            background: var(--gradient-primary);
-            color: var(--white);
-            border: none;
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            box-shadow: var(--shadow-md), var(--shadow-glow);
-        }
-
-        .btn-primary-custom:hover {
-            transform: translateY(-2px);
-            box-shadow: var(--shadow-lg), 0 0 60px rgba(99, 102, 241, 0.4);
-            color: var(--white);
-        }
-
-        .btn-secondary-custom {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 1rem 2rem;
-            background: transparent;
-            color: var(--light);
-            border: 2px solid rgba(255, 255, 255, 0.2);
-            border-radius: 12px;
-            font-weight: 600;
-            font-size: 1rem;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .btn-secondary-custom:hover {
-            background: rgba(255, 255, 255, 0.1);
-            border-color: rgba(255, 255, 255, 0.4);
-            color: var(--white);
-            transform: translateY(-2px);
-        }
-
-        /* Scroll Indicator */
-        .scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--gray);
-            font-size: 0.75rem;
-            text-transform: uppercase;
-            letter-spacing: 2px;
-        }
-
-        .scroll-indicator .mouse {
-            width: 24px;
-            height: 40px;
-            border: 2px solid var(--gray);
-            border-radius: 12px;
-            position: relative;
-        }
-
-        .scroll-indicator .mouse::before {
-            content: '';
-            position: absolute;
-            top: 8px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 4px;
-            height: 8px;
-            background: var(--primary);
-            border-radius: 2px;
-            animation: scroll 2s ease-in-out infinite;
-        }
-
-        @keyframes scroll {
-            0%, 100% { top: 8px; opacity: 1; }
-            50% { top: 18px; opacity: 0.3; }
-        }
-
-        /* Navigation */
-        .navbar-custom {
-            position: fixed;
-            top: 0;
-            left: 0;
-            right: 0;
-            z-index: 1000;
-            padding: 1rem 2rem;
-            transition: all 0.3s ease;
-        }
-
-        .navbar-custom.scrolled {
-            background: rgba(15, 23, 42, 0.9);
-            backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 0.75rem 2rem;
-        }
-
-        .navbar-container {
-            max-width: 1400px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-
-        .navbar-brand-custom {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            text-decoration: none;
-        }
-
-        .navbar-brand-custom img {
-            width: 44px;
-            height: 44px;
-            border-radius: 12px;
-            object-fit: cover;
-            border: 2px solid rgba(99, 102, 241, 0.5);
-        }
-
-        .navbar-brand-custom span {
-            color: var(--light);
-            font-weight: 700;
-            font-size: 1.125rem;
-        }
-
-        .navbar-nav-custom {
-            display: flex;
-            gap: 0.5rem;
-            list-style: none;
-            margin: 0;
-            padding: 0;
-        }
-
-        .navbar-nav-custom a {
-            display: block;
-            padding: 0.75rem 1.25rem;
-            color: var(--gray-light);
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.9375rem;
-            border-radius: 8px;
-            transition: all 0.2s ease;
-        }
-
-        .navbar-nav-custom a:hover,
-        .navbar-nav-custom a.active {
-            color: var(--white);
-            background: rgba(99, 102, 241, 0.2);
-        }
-
-        .mobile-toggle {
-            display: none;
-            background: transparent;
-            border: none;
-            color: var(--light);
-            font-size: 1.5rem;
-            cursor: pointer;
-            padding: 0.5rem;
-        }
-
-        /* Sections */
-        .section {
-            padding: 6rem 2rem;
-            position: relative;
-        }
-
-        .section-container {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-
-        .section-tag {
-            display: inline-block;
-            background: rgba(99, 102, 241, 0.1);
-            color: var(--primary-light);
-            padding: 0.5rem 1rem;
-            border-radius: 6px;
-            font-size: 0.875rem;
-            font-weight: 600;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            margin-bottom: 1rem;
-        }
-
-        .section-title {
-            font-size: clamp(2rem, 5vw, 3rem);
-            font-weight: 800;
-            color: var(--white);
-            margin-bottom: 1rem;
-        }
-
-        .section-subtitle {
-            font-size: 1.125rem;
-            color: var(--gray);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        /* About Section */
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 4rem;
-            align-items: start;
-        }
-
-        .about-content h3 {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-        }
-
-        .about-content p {
-            color: var(--gray-light);
-            font-size: 1.0625rem;
-            line-height: 1.8;
-            margin-bottom: 2rem;
-        }
-
-        .about-info {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 2rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .about-info h3 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-        }
-
-        .info-list {
-            list-style: none;
-            padding: 0;
-            margin: 0 0 2rem 0;
-        }
-
-        .info-list li {
-            display: flex;
-            padding: 0.75rem 0;
-            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-        }
-
-        .info-list li:last-child {
-            border-bottom: none;
-        }
-
-        .info-list .label {
-            width: 120px;
-            color: var(--gray);
-            font-weight: 500;
-        }
-
-        .info-list .value {
-            color: var(--light);
-        }
-
-        .info-list a {
-            color: var(--primary-light);
-            text-decoration: none;
-            transition: color 0.2s ease;
-        }
-
-        .info-list a:hover {
-            color: var(--primary);
-        }
-
-        .social-links {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .social-links a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 48px;
-            height: 48px;
-            background: rgba(99, 102, 241, 0.1);
-            border: 1px solid rgba(99, 102, 241, 0.3);
-            border-radius: 12px;
-            transition: all 0.3s ease;
-        }
-
-        .social-links a:hover {
-            background: var(--primary);
-            border-color: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .social-links img {
-            width: 24px;
-            height: 24px;
-            filter: brightness(0) invert(1);
-            opacity: 0.8;
-        }
-
-        .social-links a:hover img {
-            opacity: 1;
-        }
-
-        /* Experience Timeline */
-        .timeline {
-            position: relative;
-            padding-left: 2rem;
-        }
-
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(180deg, var(--primary) 0%, var(--secondary) 100%);
-            border-radius: 1px;
-        }
-
-        .timeline-item {
-            position: relative;
-            padding-bottom: 3rem;
-        }
-
-        .timeline-item:last-child {
-            padding-bottom: 0;
-        }
-
-        .timeline-item::before {
-            content: '';
-            position: absolute;
-            left: -2rem;
-            top: 0;
-            width: 14px;
-            height: 14px;
-            background: var(--primary);
-            border-radius: 50%;
-            transform: translateX(-6px);
-            box-shadow: 0 0 0 4px var(--dark), 0 0 20px rgba(99, 102, 241, 0.5);
-        }
-
-        .timeline-card {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 16px;
-            padding: 1.5rem;
-            backdrop-filter: blur(10px);
-            transition: all 0.3s ease;
-        }
-
-        .timeline-card:hover {
-            border-color: rgba(99, 102, 241, 0.3);
-            transform: translateX(5px);
-        }
-
-        .timeline-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .timeline-company {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--primary-light);
-        }
-
-        .timeline-period {
-            font-size: 0.875rem;
-            color: var(--gray);
-            background: rgba(255, 255, 255, 0.05);
-            padding: 0.25rem 0.75rem;
-            border-radius: 20px;
-        }
-
-        .timeline-role {
-            font-size: 1rem;
-            color: var(--white);
-            font-weight: 600;
-            margin-bottom: 1rem;
-        }
-
-        .timeline-description {
-            color: var(--gray-light);
-            font-size: 0.9375rem;
-            margin-bottom: 1rem;
-            line-height: 1.7;
-        }
-
-        .timeline-achievements {
-            list-style: none;
-            padding: 0;
-            margin: 0;
-        }
-
-        .timeline-achievements li {
-            position: relative;
-            padding-left: 1.5rem;
-            margin-bottom: 0.5rem;
-            color: var(--gray-light);
-            font-size: 0.875rem;
-            line-height: 1.6;
-        }
-
-        .timeline-achievements li::before {
-            content: '';
-            position: absolute;
-            left: 0;
-            top: 0.5rem;
-            width: 6px;
-            height: 6px;
-            background: var(--secondary);
-            border-radius: 50%;
-        }
-
-        /* Skills Section */
-        .skills-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 2rem;
-            backdrop-filter: blur(10px);
-        }
-
-        .skill-category h4 {
-            font-size: 1.125rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .skill-category h4 .icon {
-            width: 32px;
-            height: 32px;
-            background: var(--gradient-primary);
-            border-radius: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1rem;
-        }
-
-        .skill-item {
-            margin-bottom: 1.25rem;
-        }
-
-        .skill-item:last-child {
-            margin-bottom: 0;
-        }
-
-        .skill-header {
-            display: flex;
-            justify-content: space-between;
-            margin-bottom: 0.5rem;
-        }
-
-        .skill-name {
-            color: var(--light);
-            font-weight: 500;
-            font-size: 0.9375rem;
-        }
-
-        .skill-percent {
-            color: var(--gray);
-            font-size: 0.875rem;
-        }
-
-        .skill-bar {
-            height: 8px;
-            background: rgba(255, 255, 255, 0.1);
-            border-radius: 4px;
-            overflow: hidden;
-        }
-
-        .skill-progress {
-            height: 100%;
-            background: var(--gradient-primary);
-            border-radius: 4px;
-            transition: width 1s ease-out;
-        }
-
-        /* Portfolio Grid */
-        .portfolio-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .portfolio-card {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            overflow: hidden;
-            backdrop-filter: blur(10px);
-            transition: all 0.4s ease;
-        }
-
-        .portfolio-card:hover {
-            transform: translateY(-10px);
-            border-color: rgba(99, 102, 241, 0.5);
-            box-shadow: var(--shadow-lg), 0 0 40px rgba(99, 102, 241, 0.2);
-        }
-
-        .portfolio-image {
-            position: relative;
-            height: 220px;
-            overflow: hidden;
-        }
-
-        .portfolio-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: transform 0.5s ease;
-        }
-
-        .portfolio-card:hover .portfolio-image img {
-            transform: scale(1.1);
-        }
-
-        .portfolio-overlay {
-            position: absolute;
-            inset: 0;
-            background: linear-gradient(180deg, transparent 0%, rgba(15, 23, 42, 0.9) 100%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-        }
-
-        .portfolio-card:hover .portfolio-overlay {
-            opacity: 1;
-        }
-
-        .portfolio-content {
-            padding: 1.5rem;
-        }
-
-        .portfolio-title {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--white);
-            margin-bottom: 0.5rem;
-        }
-
-        .portfolio-description {
-            color: var(--gray-light);
-            font-size: 0.875rem;
-            line-height: 1.6;
-            margin-bottom: 1.25rem;
-            display: -webkit-box;
-            -webkit-line-clamp: 3;
-            line-clamp: 3;
-            -webkit-box-orient: vertical;
-            overflow: hidden;
-        }
-
-        .portfolio-links {
-            display: flex;
-            gap: 0.75rem;
-        }
-
-        .store-badge {
-            height: 36px;
-            width: auto;
-            border-radius: 8px;
-            transition: all 0.3s ease;
-        }
-
-        .store-badge:hover {
-            transform: scale(1.05);
-        }
-
-        /* Education Card */
-        .education-card {
-            background: rgba(30, 41, 59, 0.5);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            border-radius: 20px;
-            padding: 2rem;
-            backdrop-filter: blur(10px);
-            max-width: 600px;
-            margin: 0 auto;
-            text-align: center;
-        }
-
-        .education-icon {
-            width: 64px;
-            height: 64px;
-            background: var(--gradient-primary);
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 1.5rem;
-            font-size: 1.5rem;
-        }
-
-        .education-card h4 {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: var(--primary-light);
-            margin-bottom: 0.5rem;
-        }
-
-        .education-card .period {
-            color: var(--gray);
-            font-size: 0.875rem;
-            margin-bottom: 1rem;
-        }
-
-        .education-card p {
-            color: var(--light);
-            font-size: 1.0625rem;
-        }
-
-        /* Footer */
-        .footer {
-            background: rgba(15, 23, 42, 0.9);
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 4rem 2rem;
-        }
-
-        .footer-grid {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 2rem;
-        }
-
-        .footer-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 1rem;
-        }
-
-        .footer-icon {
-            width: 48px;
-            height: 48px;
-            background: rgba(99, 102, 241, 0.1);
-            border-radius: 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .footer-icon img {
-            width: 24px;
-            height: 24px;
-            filter: brightness(0) saturate(100%) invert(59%) sepia(95%) saturate(2089%) hue-rotate(209deg) brightness(101%) contrast(91%);
-        }
-
-        .footer-item h6 {
-            font-size: 0.875rem;
-            color: var(--gray);
-            font-weight: 500;
-            margin-bottom: 0.25rem;
-        }
-
-        .footer-item a,
-        .footer-item span {
-            color: var(--light);
-            text-decoration: none;
-            font-size: 1rem;
-        }
-
-        .footer-item a:hover {
-            color: var(--primary-light);
-        }
-
-        .footer-social {
-            display: flex;
-            gap: 1rem;
-            justify-content: flex-end;
-            align-items: center;
-        }
-
-        .footer-social a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 44px;
-            height: 44px;
-            background: rgba(99, 102, 241, 0.1);
-            border-radius: 10px;
-            transition: all 0.3s ease;
-        }
-
-        .footer-social a:hover {
-            background: var(--primary);
-            transform: translateY(-3px);
-        }
-
-        .footer-social img {
-            width: 22px;
-            height: 22px;
-            filter: brightness(0) invert(1);
-            opacity: 0.8;
-        }
-
-        .footer-social a:hover img {
-            opacity: 1;
-        }
-
-        /* Responsive */
-        @media (max-width: 1024px) {
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-        }
-
-        @media (max-width: 768px) {
-            .navbar-nav-custom {
-                display: none;
-                position: absolute;
-                top: 100%;
-                left: 0;
-                right: 0;
-                background: rgba(15, 23, 42, 0.98);
-                backdrop-filter: blur(20px);
-                padding: 1rem;
-                flex-direction: column;
-                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-            }
-
-            .navbar-nav-custom.active {
-                display: flex;
-            }
-
-            .mobile-toggle {
-                display: block;
-            }
-
-            .hero-cta {
-                flex-direction: column;
-                align-items: center;
-            }
-
-            .btn-primary-custom,
-            .btn-secondary-custom {
-                width: 100%;
-                max-width: 280px;
-                justify-content: center;
-            }
-
-            .portfolio-grid {
-                grid-template-columns: 1fr;
-            }
-
-            .section {
-                padding: 4rem 1rem;
-            }
-
-            .footer-social {
-                justify-content: flex-start;
-            }
-        }
-
-        /* Animations */
-        .fade-up {
-            opacity: 0;
-            transform: translateY(30px);
-            transition: all 0.6s ease;
-        }
-
-        .fade-up.visible {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="assets/css/main.css">
 </head>
-<body id="home">
-    <div class="bg-animated"></div>
+<body class="is-loading">
+
+    <!-- Icon sprite -->
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+            <linearGradient id="iconGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#22d3ee"/>
+                <stop offset=".5" stop-color="#7c5cff"/>
+                <stop offset="1" stop-color="#f472b6"/>
+            </linearGradient>
+        </defs>
+        <symbol id="i-arrow" viewBox="0 0 24 24"><line x1="7" y1="17" x2="17" y2="7"/><polyline points="7 7 17 7 17 17"/></symbol>
+        <symbol id="i-mail" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></symbol>
+        <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+        <symbol id="i-pin" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+        <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></symbol>
+        <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+        <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></symbol>
+        <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+        <symbol id="i-check" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></symbol>
+        <symbol id="i-chevron" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></symbol>
+        <symbol id="i-x" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+        <symbol id="i-up" viewBox="0 0 24 24"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></symbol>
+        <symbol id="i-phone-dev" viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></symbol>
+        <symbol id="i-layers" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></symbol>
+        <symbol id="i-wifi" viewBox="0 0 24 24"><path d="M5 12.55a11 11 0 0 1 14.08 0"/><path d="M1.42 9a16 16 0 0 1 21.16 0"/><path d="M8.53 16.11a6 6 0 0 1 6.95 0"/><line x1="12" y1="20" x2="12.01" y2="20"/></symbol>
+        <symbol id="i-lock" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+        <symbol id="i-db" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></symbol>
+        <symbol id="i-test" viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></symbol>
+        <symbol id="i-cloud" viewBox="0 0 24 24"><polyline points="16 16 12 12 8 16"/><line x1="12" y1="12" x2="12" y2="21"/><path d="M20.39 18.39A5 5 0 0 0 18 9h-1.26A8 8 0 1 0 3 16.3"/></symbol>
+        <symbol id="i-chat" viewBox="0 0 24 24"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></symbol>
+        <symbol id="i-book" viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+        <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></symbol>
+        <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4V9h4v1.5A5 5 0 0 1 16 8z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></symbol>
+    </svg>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader" aria-hidden="true">
+        <div class="preloader-inner">
+            <div class="preloader-name" id="preloaderName">Ali Nezamli</div>
+            <div class="preloader-bar"><i id="preloaderBar"></i></div>
+            <div class="preloader-count" id="preloaderCount">0%</div>
+        </div>
+    </div>
+
+    <div class="noise"></div>
+    <div class="page-glow" id="pageGlow"></div>
+    <div class="cursor-dot" id="cursorDot"></div>
+    <div class="cursor-ring" id="cursorRing"></div>
+    <div class="scroll-progress" id="scrollProgress"></div>
 
     <!-- Navigation -->
-    <nav class="navbar-custom" id="navbar">
-        <div class="navbar-container">
-            <a href="#home" class="navbar-brand-custom">
-                <img src="assets/imgs/avatar.png" alt="Ali Nezamli">
-                <span>Ali Nezamli</span>
-            </a>
-            <ul class="navbar-nav-custom" id="navMenu">
-                <li><a href="#home" class="active">Home</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="#experience">Experience</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#about">About</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-            <button class="mobile-toggle" id="mobileToggle">
-                <i class="ti-menu"></i>
-            </button>
-        </div>
-    </nav>
+    <header class="nav" id="nav">
+        <a href="#home" class="brand" aria-label="Ali Nezamli — home">
+            <span class="brand-mark">AN</span>
+            <span>Ali Nezamli</span>
+        </a>
+        <nav class="nav-links" id="navLinks" aria-label="Main">
+            <span class="nav-pill" id="navPill"></span>
+            <a href="#work">Work</a>
+            <a href="#experience">Experience</a>
+            <a href="#skills">Skills</a>
+            <a href="#about">About</a>
+        </nav>
+        <a href="#contact" class="nav-cta magnetic"><span class="dot"></span> Let's talk</a>
+        <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+    </header>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <!-- Animated Background -->
-        <div class="hero-bg">
-            <div class="orb orb-1"></div>
-            <div class="orb orb-2"></div>
-            <div class="orb orb-3"></div>
-            <div class="orb orb-4"></div>
-        </div>
-        <div class="hero-grid"></div>
-        <div class="hero-ring"></div>
-        <div class="hero-particles">
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="particle"></div>
-            <div class="shooting-star"></div>
-            <div class="shooting-star"></div>
-            <div class="shooting-star"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-badge">Available for work</div>
-            <h1 class="hero-title">Ali Nezamli</h1>
-            <p class="hero-subtitle">Senior Mobile Developer crafting exceptional mobile experiences</p>
-            <div class="hero-cta">
-                <a href="assets/Ali_Nezamli.pdf" target="_blank" class="btn-primary-custom">
-                    <i class="ti-file"></i> View Resume
-                </a>
-                <a href="#contact" class="btn-secondary-custom">
-                    <i class="ti-email"></i> Get in Touch
-                </a>
-            </div>
-        </div>
-        <div class="scroll-indicator">
-            <div class="mouse"></div>
-            <span>Scroll</span>
-        </div>
-    </section>
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="#work"><small>01</small>Work</a>
+        <a href="#experience"><small>02</small>Experience</a>
+        <a href="#skills"><small>03</small>Skills</a>
+        <a href="#about"><small>04</small>About</a>
+        <a href="#contact"><small>05</small>Contact</a>
+    </div>
 
-     <!-- Portfolio Section -->
-    <section class="section" id="portfolio">
-        <div class="section-container">
-            <div class="section-header fade-up">
-                <span class="section-tag">Projects</span>
-                <h2 class="section-title">My Portfolio</h2>
-                <p class="section-subtitle">A collection of mobile applications I've developed and shipped to production</p>
-            </div>
-            <div class="portfolio-grid fade-up">
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-8.png" alt="Zumi">
-                        <div class="portfolio-overlay"></div>
+    <main>
+        <!-- Hero -->
+        <section class="hero" id="home">
+            <div class="aurora"><i></i><i></i><i></i></div>
+            <div class="hero-grid-lines"></div>
+            <canvas id="hero-canvas" aria-hidden="true"></canvas>
+
+            <div class="container hero-inner">
+                <div class="hero-text">
+                    <span class="eyebrow hero-fade"><b>Available</b> Open to new opportunities · Dubai</span>
+                    <h1 class="hero-title">
+                        <span class="line"><span>Ali</span></span>
+                        <span class="line"><span class="grad-text">Nezamli.</span></span>
+                    </h1>
+                    <p class="hero-role hero-fade d1">I'm a <span class="typed" id="typed">Senior Mobile Developer</span><span class="caret"></span></p>
+                    <p class="hero-desc hero-fade d2">I build fast, beautiful, production-ready apps with Flutter and native iOS (Swift / SwiftUI), from architecture all the way to the App Store.</p>
+                    <div class="hero-actions hero-fade d3">
+                        <a href="#work" class="btn btn-primary magnetic">See my work <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+                        <a href="assets/Ali_Nezamli.pdf" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><svg class="ico"><use href="#i-file"/></svg> View resume</a>
                     </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Zumi</h3>
-                        <p class="portfolio-description">Zumi - movies and action</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/ae/app/zumi-movies-and-action/id6476808915" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.herogram.animereel&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-7.png" alt="BBrain">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">BBrain</h3>
-                        <p class="portfolio-description">Talk to your second brain</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/ae/app/bbrain/id6448963886?platform=iphone" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.askbrain2.app&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
+                    <div class="hero-stats hero-fade d4">
+                        <div><div class="stat-num"><span data-count="7">0</span>+</div><div class="stat-label">Years experience</div></div>
+                        <div><div class="stat-num"><span data-count="10">0</span>+</div><div class="stat-label">Apps in the stores</div></div>
+                        <div><div class="stat-num"><span data-count="4">0</span></div><div class="stat-label">Companies</div></div>
+                        <div><div class="stat-num"><span data-count="98">0</span>%</div><div class="stat-label">On-time delivery</div></div>
                     </div>
                 </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/web-1.png" alt="Qahwa House">
-                        <div class="portfolio-overlay"></div>
+
+                <div class="hero-visual hero-fade d2">
+                    <div class="avatar-wrap" id="avatarWrap">
+                        <div class="orbit"></div>
+                        <div class="orbit orbit-2"></div>
+                        <div class="avatar-ring"></div>
+                        <div class="avatar"><img src="assets/imgs/opt/avatar.png" alt="Portrait of Ali Nezamli" width="400" height="400"></div>
                     </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Qahwa House</h3>
-                        <p class="portfolio-description">Qahwah House app to order and pick up after a short time</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/us/app/qahwah-house/id1618025336" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.divcodes.qahwahhouse&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/web-2.png" alt="MHGBoutique">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">MHGBoutique</h3>
-                        <p class="portfolio-description">MHGboutique, the ultimate house of Emirati luxury, and home to renowned brands</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/us/app/mhgboutique/id6463312590" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.starttech.mhgboutique" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-10.png" alt="Spor Qatar">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Spor Qatar</h3>
-                        <p class="portfolio-description">SPOR Qatar connects sports facilities and activities with users who want to stay active and fit. Bringing gyms, sports centers, venues, and personal trainers into a single mobile platform.</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/kw/app/spor-qatar/id1637054336" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.developerinqatar.spor&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-1.png" alt="Sanaa Cafe">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Sanaa Cafe</h3>
-                        <p class="portfolio-description">Cafe app to order and pickup</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/us/app/sanaa-cafe/id6461773281" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.divcodes.sanaacafe&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-9.png" alt="Ordro">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Ordro</h3>
-                        <p class="portfolio-description">A simple and fast way for businesses in Saudi Arabia to restock their products. Connects you with hundreds of suppliers and thousands of products.</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/de/app/ordro-%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%D9%88/id6466522734" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.ordro.retailapp&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-3.png" alt="PASS2PAST">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">PASS2PAST</h3>
-                        <p class="portfolio-description">The first ever travel machine. Through geolocation, relive the past of your current location as it was decades ago.</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/us/app/pass2past/id6446151882" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.uranus.pass2past&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-4.png" alt="DearBorn News">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">DearBorn News</h3>
-                        <p class="portfolio-description">DearBorn news app</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/us/app/dearborn-org/id1658274371" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.dearbornnews.app&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
-                </div>
-                <div class="portfolio-card">
-                    <div class="portfolio-image">
-                        <img src="assets/imgs/advertising-6.png" alt="Nexus">
-                        <div class="portfolio-overlay"></div>
-                    </div>
-                    <div class="portfolio-content">
-                        <h3 class="portfolio-title">Nexus</h3>
-                        <p class="portfolio-description">NEXUS Mobile App is a mobile application for Nexus Clients to access their portfolio online</p>
-                        <div class="portfolio-links">
-                            <a href="https://apps.apple.com/us/app/nexus-client-app/id6448869771" target="_blank">
-                                <img src="assets/imgs/appstore.png" class="store-badge" alt="App Store">
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.starttech.nexus&hl=en" target="_blank">
-                                <img src="assets/imgs/playstore.webp" class="store-badge" alt="Google Play">
-                            </a>
-                        </div>
-                    </div>
+                    <span class="chip-float c1"><i style="background:#54c5f8"></i>Flutter</span>
+                    <span class="chip-float c2"><i style="background:#f05138"></i>Swift / SwiftUI</span>
+                    <span class="chip-float c3"><i style="background:#7f52ff"></i>Kotlin</span>
+                    <span class="chip-float c4"><i style="background:#22c55e"></i>Clean Architecture</span>
                 </div>
             </div>
-        </div>
-    </section>
 
-   
+            <div class="scroll-hint"><span class="line"></span>Scroll</div>
+        </section>
 
-    <!-- Experience Section -->
-    <section class="section" id="experience">
-        <div class="section-container">
-            <div class="section-header fade-up">
-                <span class="section-tag">Career</span>
-                <h2 class="section-title">Work Experience</h2>
+        <!-- Marquee -->
+        <div class="marquee" aria-hidden="true">
+            <div class="marquee-track">
+                <span class="marquee-item">Flutter</span><span class="marquee-item">Dart</span><span class="marquee-item">Swift</span><span class="marquee-item">SwiftUI</span><span class="marquee-item">Kotlin</span><span class="marquee-item">BLoC</span><span class="marquee-item">Riverpod</span><span class="marquee-item">Firebase</span><span class="marquee-item">Stripe</span><span class="marquee-item">Apple Pay</span><span class="marquee-item">WebSockets</span><span class="marquee-item">CI/CD</span>
+                <span class="marquee-item">Flutter</span><span class="marquee-item">Dart</span><span class="marquee-item">Swift</span><span class="marquee-item">SwiftUI</span><span class="marquee-item">Kotlin</span><span class="marquee-item">BLoC</span><span class="marquee-item">Riverpod</span><span class="marquee-item">Firebase</span><span class="marquee-item">Stripe</span><span class="marquee-item">Apple Pay</span><span class="marquee-item">WebSockets</span><span class="marquee-item">CI/CD</span>
             </div>
-            <div class="timeline fade-up">
-                <div class="timeline-item">
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <span class="timeline-company">Herogram - Dubai</span>
-                            <span class="timeline-period">03 / 2024 - Present</span>
+        </div>
+
+        <!-- Work -->
+        <section class="section" id="work">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-tag reveal">Selected work</span>
+                        <h2 class="section-title split-words">Apps I've shipped</h2>
+                    </div>
+                    <p class="section-sub reveal">Mobile apps I built and shipped to production, live on the App Store and Google Play. Tap any project to see more.</p>
+                </div>
+
+                <div class="projects-grid">
+                    <article class="project wide reveal">
+                        <button class="project-card" style="--tint:#ff2d78" data-ios="https://apps.apple.com/ae/app/zumi-movies-and-action/id6476808915" data-android="https://play.google.com/store/apps/details?id=com.herogram.animereel&hl=en">
+                            <span class="project-index">01</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-8.png" alt="Zumi app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">Zumi</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">Zumi — movies and action. Discover stories you love and pick up right where you left off.</p>
+                                <div class="project-tags"><span class="tag">Entertainment</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project wide reveal">
+                        <button class="project-card" style="--tint:#8b3dff" data-ios="https://apps.apple.com/ae/app/bbrain/id6448963886?platform=iphone" data-android="https://play.google.com/store/apps/details?id=com.askbrain2.app&hl=en">
+                            <span class="project-index">02</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-7.png" alt="BBrain app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">BBrain</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">Talk to your second brain. The easiest way to ask, and get the answer.</p>
+                                <div class="project-tags"><span class="tag">AI</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project reveal">
+                        <button class="project-card" style="--tint:#c0392b" data-ios="https://apps.apple.com/us/app/qahwah-house/id1618025336" data-android="https://play.google.com/store/apps/details?id=com.divcodes.qahwahhouse&hl=en">
+                            <span class="project-index">03</span>
+                            <div class="project-media"><img src="assets/imgs/opt/web-1.png" alt="Qahwa House app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">Qahwa House</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">Qahwah House app to order and pick up after a short time.</p>
+                                <div class="project-tags"><span class="tag">Food &amp; Drink</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project reveal">
+                        <button class="project-card" style="--tint:#d4a373" data-ios="https://apps.apple.com/us/app/mhgboutique/id6463312590" data-android="https://play.google.com/store/apps/details?id=com.starttech.mhgboutique">
+                            <span class="project-index">04</span>
+                            <div class="project-media"><img src="assets/imgs/opt/web-2.png" alt="MHGBoutique app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">MHGBoutique</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">MHGboutique, the ultimate house of Emirati luxury, and home to renowned brands.</p>
+                                <div class="project-tags"><span class="tag">E-commerce</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project reveal">
+                        <button class="project-card" style="--tint:#19e6a6" data-ios="https://apps.apple.com/kw/app/spor-qatar/id1637054336" data-android="https://play.google.com/store/apps/details?id=com.developerinqatar.spor&hl=en">
+                            <span class="project-index">05</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-10.png" alt="Spor Qatar app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">Spor Qatar</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">SPOR Qatar connects sports facilities and activities with users who want to stay active and fit. Bringing gyms, sports centers, venues, and personal trainers into a single mobile platform.</p>
+                                <div class="project-tags"><span class="tag">Sports</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project reveal">
+                        <button class="project-card" style="--tint:#c9a24a" data-ios="https://apps.apple.com/us/app/sanaa-cafe/id6461773281" data-android="https://play.google.com/store/apps/details?id=com.divcodes.sanaacafe&hl=en">
+                            <span class="project-index">06</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-1.png" alt="Sanaa Cafe app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">Sanaa Cafe</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">Cafe app to order and pickup.</p>
+                                <div class="project-tags"><span class="tag">Food &amp; Drink</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project reveal">
+                        <button class="project-card" style="--tint:#ff5a1f" data-ios="https://apps.apple.com/de/app/ordro-%D8%A3%D9%88%D8%B1%D8%AF%D8%B1%D9%88/id6466522734" data-android="https://play.google.com/store/apps/details?id=com.ordro.retailapp&hl=en">
+                            <span class="project-index">07</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-9.png" alt="Ordro app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">Ordro</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">A simple and fast way for businesses in Saudi Arabia to restock their products. Connects you with hundreds of suppliers and thousands of products.</p>
+                                <div class="project-tags"><span class="tag">B2B</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project reveal">
+                        <button class="project-card" style="--tint:#f5c518" data-ios="https://apps.apple.com/us/app/pass2past/id6446151882" data-android="https://play.google.com/store/apps/details?id=com.uranus.pass2past&hl=en">
+                            <span class="project-index">08</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-3.png" alt="PASS2PAST app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">PASS2PAST</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">The first ever travel machine. Through geolocation, relive the past of your current location as it was decades ago.</p>
+                                <div class="project-tags"><span class="tag">Travel</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project wide reveal">
+                        <button class="project-card" style="--tint:#2f6bff" data-ios="https://apps.apple.com/us/app/dearborn-org/id1658274371" data-android="https://play.google.com/store/apps/details?id=com.dearbornnews.app&hl=en">
+                            <span class="project-index">09</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-4.png" alt="DearBorn News app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">DearBorn News</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">DearBorn news app.</p>
+                                <div class="project-tags"><span class="tag">News</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+
+                    <article class="project wide reveal">
+                        <button class="project-card" style="--tint:#b8955a" data-ios="https://apps.apple.com/us/app/nexus-client-app/id6448869771" data-android="https://play.google.com/store/apps/details?id=com.starttech.nexus&hl=en">
+                            <span class="project-index">10</span>
+                            <div class="project-media"><img src="assets/imgs/opt/advertising-6.png" alt="Nexus app screens" loading="lazy"></div>
+                            <div class="project-body">
+                                <div class="project-top"><h3 class="project-title">Nexus</h3><span class="project-open"><svg class="ico"><use href="#i-arrow"/></svg></span></div>
+                                <p class="project-desc">NEXUS Mobile App is a mobile application for Nexus Clients to access their portfolio online.</p>
+                                <div class="project-tags"><span class="tag">Finance</span><span class="tag">iOS · Android</span></div>
+                            </div>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience -->
+        <section class="section" id="experience">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-tag reveal">Career</span>
+                        <h2 class="section-title split-words">Where I've worked</h2>
+                    </div>
+                    <p class="section-sub reveal">Seven years of building, leading and shipping mobile products across the UAE and remotely.</p>
+                </div>
+
+                <div class="timeline" id="timeline">
+                    <div class="timeline-track"><div class="timeline-fill" id="timelineFill"></div></div>
+
+                    <div class="job reveal">
+                        <span class="job-dot"></span>
+                        <div class="job-card">
+                            <div class="job-head">
+                                <h3 class="job-company">Herogram <span>· Dubai</span></h3>
+                                <span class="job-period now">03/2024 — Present</span>
+                            </div>
+                            <p class="job-role">Senior Mobile Developer | Flutter &amp; iOS (Swift / SwiftUI)</p>
+                            <p class="job-desc">Led the end-to-end mobile app development lifecycle, including sprint planning, feature delivery, and coordination with design, backend, and AI teams.</p>
+                            <ul class="job-list">
+                                <li>Developed and integrated AI-powered features using both cross-platform and native implementations, <b>increasing user engagement by 25%</b>.</li>
+                                <li>Designed and implemented secure payment systems (Stripe, Apple Pay, Google Pay, In-App Purchases) in both Flutter and SwiftUI, achieving <b>100% transaction reliability</b>.</li>
+                                <li>Optimized app performance across Flutter and native iOS codebases, <b>reducing load time by 30%</b> and improving responsiveness.</li>
+                                <li class="extra">Collaborated with cross-functional teams to deliver high-quality applications for iOS and Android while maintaining clean architecture and scalable code standards.</li>
+                                <li class="extra">Reduced development time by <b>20%</b> through optimizing workflows, improving code reusability, and enforcing best practices across Flutter and native iOS projects.</li>
+                                <li class="extra">Applied Agile methodologies to ensure consistent delivery, achieving a <b>98% on-time completion rate</b> across assigned tasks and releases.</li>
+                                <li class="extra">Led the app deployment and release process for Google Play and Apple App Store, maintaining compliance and achieving a <b>zero rejection rate</b>.</li>
+                                <li class="extra">Improved code stability by writing modular, maintainable components in both Dart and Swift, <b>reducing bug reports by 40%</b>.</li>
+                                <li class="extra">Proactively resolved technical blockers and improved team productivity by <b>15%</b> through better prioritization and early issue detection.</li>
+                                <li class="extra">Applied TDD practices and automated testing in both Flutter (widget/integration tests) and iOS (XCTest) to improve code quality and reduce defects.</li>
+                            </ul>
+                            <button class="job-more" aria-expanded="false"><span>Show all 10 highlights</span><svg class="ico"><use href="#i-chevron"/></svg></button>
                         </div>
-                        <p class="timeline-role">Senior Mobile Developer | Flutter & iOS (Swift / SwiftUI)</p>
-                        <p class="timeline-description">Led the end-to-end mobile app development lifecycle, including sprint planning, feature delivery, and coordination with design, backend, and AI teams.</p>
-                        <ul class="timeline-achievements">
-                            <li>Collaborated with cross-functional teams to deliver high-quality applications for iOS and Android while maintaining clean architecture and scalable code standards.</li>
-                            <li>Reduced development time by 20% through optimizing workflows, improving code reusability, and enforcing best practices across Flutter and native iOS projects.</li>
-                            <li>Developed and integrated AI-powered features using both cross-platform and native implementations, increasing user engagement by 25%.</li>
-                            <li>Designed and implemented secure payment systems (Stripe, Apple Pay, Google Pay, In-App Purchases) in both Flutter and SwiftUI, achieving 100% transaction reliability.</li>
-                            <li>Applied Agile methodologies to ensure consistent delivery, achieving a 98% on-time completion rate across assigned tasks and releases.</li>
-                            <li>Led the app deployment and release process for Google Play and Apple App Store, maintaining compliance and achieving a zero rejection rate.</li>
-                            <li>Optimized app performance across Flutter and native iOS codebases, reducing load time by 30% and improving responsiveness.</li>
-                            <li>Improved code stability by writing modular, maintainable components in both Dart and Swift, reducing bug reports by 40%.</li>
-                            <li>Proactively resolved technical blockers and improved team productivity by 15% through better prioritization and early issue detection.</li>
-                            <li>Applied TDD practices and automated testing in both Flutter (widget/integration tests) and iOS (XCTest) to improve code quality and reduce defects.</li>
+                    </div>
+
+                    <div class="job reveal">
+                        <span class="job-dot"></span>
+                        <div class="job-card">
+                            <div class="job-head">
+                                <h3 class="job-company">StartTech <span>· Dubai, UAE</span></h3>
+                                <span class="job-period">10/2022 — 12/2023</span>
+                            </div>
+                            <p class="job-role">Project Manager | Senior Flutter Developer</p>
+                            <p class="job-desc">Led the Flutter team at StartTech, driving projects from conception to deployment, ensuring high-performance and scalable mobile applications.</p>
+                            <ul class="job-list">
+                                <li>Managed testing phases for approximately <b>100 candidates across 5 countries</b>, selecting top Flutter developer talent.</li>
+                                <li>Collaborated with engineers to innovate new applications, managing Agile teams using Jira software.</li>
+                                <li>Successfully deployed applications to AppStore and Google Play, conducting code reviews and fostering team collaboration.</li>
+                                <li class="extra">Proactively addressed bug fixes, feature enhancements, and optimized app performance.</li>
+                                <li class="extra">Ensured high performance, quality, and responsiveness of applications.</li>
+                            </ul>
+                            <button class="job-more" aria-expanded="false"><span>Show all 5 highlights</span><svg class="ico"><use href="#i-chevron"/></svg></button>
+                        </div>
+                    </div>
+
+                    <div class="job reveal">
+                        <span class="job-dot"></span>
+                        <div class="job-card">
+                            <div class="job-head">
+                                <h3 class="job-company">Cogent Softech <span>· Remote</span></h3>
+                                <span class="job-period">06/2021 — 05/2022</span>
+                            </div>
+                            <p class="job-role">Flutter Developer</p>
+                            <p class="job-desc">Enhanced mobile application functionality, user experience, and performance through efficient and scalable development practices.</p>
+                            <ul class="job-list">
+                                <li>Optimized apps for maximum speed, reliability, and scalability.</li>
+                                <li>Troubleshot, debugged, and deployed applications to the AppStore and Google Play.</li>
+                                <li>Conducted thorough code reviews, fostering continuous improvement and innovation.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <div class="job reveal">
+                        <span class="job-dot"></span>
+                        <div class="job-card">
+                            <div class="job-head">
+                                <h3 class="job-company">Hashtag9</h3>
+                                <span class="job-period">06/2019 — 05/2021</span>
+                            </div>
+                            <p class="job-role">Flutter Developer</p>
+                            <p class="job-desc">Specialized in developing high-quality Flutter mobile applications, managing the full app development lifecycle from concept to maintenance.</p>
+                            <ul class="job-list">
+                                <li>Successfully deployed <b>5 projects</b> to the App Store and Google Play.</li>
+                                <li>Collaborated effectively with designers, developers, and product managers to meet strict project deadlines.</li>
+                                <li>Demonstrated strong expertise in Flutter, Dart, and reactive programming.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Skills -->
+        <section class="section" id="skills">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-tag reveal">Expertise</span>
+                        <h2 class="section-title split-words">My toolkit</h2>
+                    </div>
+                    <p class="section-sub reveal">The technologies and practices I use every day to ship reliable, secure and maintainable apps.</p>
+                </div>
+
+                <div class="bento">
+                    <div class="bento-card span-8 reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-phone-dev"/></svg></div>
+                        <h3>Mobile</h3>
+                        <div class="chips">
+                            <span class="chip strong">Flutter</span><span class="chip strong">Dart</span><span class="chip strong">Swift</span><span class="chip strong">SwiftUI</span><span class="chip">iOS</span><span class="chip">Android</span><span class="chip">Kotlin</span><span class="chip">Java</span><span class="chip">Clean Architecture</span><span class="chip">MVVM</span><span class="chip">MVC</span>
+                        </div>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-layers"/></svg></div>
+                        <h3>State Management</h3>
+                        <div class="chips"><span class="chip">BLoC</span><span class="chip">Riverpod</span><span class="chip">Provider</span><span class="chip">GetX</span><span class="chip">RxDart</span><span class="chip">Dart Streams</span></div>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-wifi"/></svg></div>
+                        <h3>Networking &amp; Realtime</h3>
+                        <div class="chips"><span class="chip">REST</span><span class="chip">JSON</span><span class="chip">WebSockets</span><span class="chip">Socket.IO</span></div>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-lock"/></svg></div>
+                        <h3>Security</h3>
+                        <div class="chips"><span class="chip">JWT / OAuth</span><span class="chip">Keychain / Keystore</span><span class="chip">SSL Pinning</span><span class="chip">Encryption</span><span class="chip">OWASP Mobile Top 10</span></div>
+                    </div>
+                    <div class="bento-card reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-db"/></svg></div>
+                        <h3>Storage</h3>
+                        <div class="chips"><span class="chip">Hive</span><span class="chip">SQLite</span><span class="chip">SharedPreferences</span></div>
+                    </div>
+                    <div class="bento-card span-6 reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-test"/></svg></div>
+                        <h3>Testing &amp; Quality</h3>
+                        <div class="chips"><span class="chip">Unit Tests</span><span class="chip">Widget Tests</span><span class="chip">Integration Tests</span><span class="chip">XCTest</span><span class="chip">TDD</span><span class="chip">Crashlytics</span></div>
+                    </div>
+                    <div class="bento-card span-6 reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-cloud"/></svg></div>
+                        <h3>CI/CD &amp; Release</h3>
+                        <div class="chips"><span class="chip">Git</span><span class="chip">GitLab CI</span><span class="chip">GitHub Actions</span><span class="chip">App Store</span><span class="chip">Play Store</span><span class="chip">Signing &amp; Versioning</span></div>
+                    </div>
+                    <div class="bento-card span-6 reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-chat"/></svg></div>
+                        <h3>Languages</h3>
+                        <div class="lang-row"><span>Arabic</span><em>Native</em></div>
+                        <div class="lang-bar"><i style="--w:100%"></i></div>
+                        <div class="lang-row"><span>English</span><em>Professional · 90%</em></div>
+                        <div class="lang-bar"><i style="--w:90%"></i></div>
+                    </div>
+                    <div class="bento-card span-6 reveal">
+                        <div class="bento-icon"><svg class="ico"><use href="#i-book"/></svg></div>
+                        <div class="edu">
+                            <div class="edu-badge grad-text">B.E</div>
+                            <div>
+                                <h3>Tishreen University</h3>
+                                <p>Computer Engineering and Automatic Control</p>
+                                <p>2014 — 2020</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About -->
+        <section class="section" id="about">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <span class="section-tag reveal">About me</span>
+                        <h2 class="section-title split-words">Who am I?</h2>
+                    </div>
+                </div>
+                <div class="about-grid">
+                    <div>
+                        <p class="about-lead" id="aboutLead">I'm a results-driven Senior Mobile Developer who turns ideas into polished, production-ready apps that people love to use, on both iOS and Android.</p>
+                        <div class="about-text reveal">
+                            <p>I specialize in both Flutter (iOS &amp; Android) and native iOS (Swift / SwiftUI), with a proven track record of shipping high-quality, production-ready applications. I bring deep expertise across the full mobile development lifecycle — from architecture and feature delivery to CI/CD, App Store deployment, and performance optimization.</p>
+                            <p>I thrive in cross-functional environments, collaborating closely with design, backend, and AI teams to build seamless user experiences. Whether working in Dart or Swift, I apply clean architecture principles, TDD practices, and scalable code standards to deliver mobile solutions that are fast, reliable, and maintainable.</p>
+                        </div>
+                        <div class="about-actions reveal">
+                            <a href="assets/Ali_Nezamli.pdf" download class="btn btn-primary magnetic"><svg class="ico"><use href="#i-download"/></svg> Download CV</a>
+                            <a href="#contact" class="btn btn-ghost magnetic">Get in touch <svg class="ico arrow"><use href="#i-arrow"/></svg></a>
+                        </div>
+                    </div>
+
+                    <aside class="info-card reveal">
+                        <h3>Personal info</h3>
+                        <ul class="info-list">
+                            <li><span class="info-ico"><svg class="ico"><use href="#i-mail"/></svg></span><div><small>Email</small><a href="mailto:alinezamli54@gmail.com">alinezamli54@gmail.com</a></div></li>
+                            <li><span class="info-ico"><svg class="ico"><use href="#i-phone"/></svg></span><div><small>Phone</small><a href="tel:+971586272210">+971 58 627 2210</a></div></li>
+                            <li><span class="info-ico"><svg class="ico"><use href="#i-pin"/></svg></span><div><small>Location</small><span>Arjan, Dubai</span></div></li>
+                            <li><span class="info-ico"><svg class="ico"><use href="#i-calendar"/></svg></span><div><small>Birthdate</small><span>02/01/1996</span></div></li>
                         </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <span class="timeline-company">StartTech - Dubai, UAE</span>
-                            <span class="timeline-period">10 / 2022 - 12 / 2023</span>
+                        <div class="socials">
+                            <a class="social" href="https://www.linkedin.com/in/ali-nezamli-0763b421a/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico-fill"><use href="#i-linkedin"/></svg></a>
+                            <a class="social" href="https://github.com/Ali-Nezamli" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico-fill"><use href="#i-github"/></svg></a>
+                            <a class="social" href="https://gitlab.com/alinezamli54" target="_blank" rel="noopener" aria-label="GitLab"><img src="assets/imgs/gitlab-svgrepo-com-colored.svg" alt=""></a>
                         </div>
-                        <p class="timeline-role">Project Manager | Senior Flutter Developer</p>
-                        <p class="timeline-description">Led the Flutter team at StartTech, driving projects from conception to deployment, ensuring high-performance and scalable mobile applications.</p>
-                        <ul class="timeline-achievements">
-                            <li>Managed testing phases for approximately 100 candidates across 5 countries, selecting top Flutter developer talent.</li>
-                            <li>Collaborated with engineers to innovate new applications, managing Agile teams using Jira software.</li>
-                            <li>Proactively addressed bug fixes, feature enhancements, and optimized app performance.</li>
-                            <li>Ensured high performance, quality, and responsiveness of applications.</li>
-                            <li>Successfully deployed applications to AppStore and Google Play, conducting code reviews and fostering team collaboration.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <span class="timeline-company">Cogent Softech</span>
-                            <span class="timeline-period">06 / 2021 - 05 / 2022</span>
-                        </div>
-                        <p class="timeline-role">Flutter Developer (Remote)</p>
-                        <p class="timeline-description">Enhanced mobile application functionality, user experience, and performance through efficient and scalable development practices.</p>
-                        <ul class="timeline-achievements">
-                            <li>Optimized apps for maximum speed, reliability, and scalability.</li>
-                            <li>Troubleshot, debugged, and deployed applications to the AppStore and Google Play.</li>
-                            <li>Conducted thorough code reviews, fostering continuous improvement and innovation.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-card">
-                        <div class="timeline-header">
-                            <span class="timeline-company">Hashtag9</span>
-                            <span class="timeline-period">06 / 2019 - 05 / 2021</span>
-                        </div>
-                        <p class="timeline-role">Flutter Developer</p>
-                        <p class="timeline-description">Specialized in developing high-quality Flutter mobile applications, managing the full app development lifecycle from concept to maintenance.</p>
-                        <ul class="timeline-achievements">
-                            <li>Successfully deployed 5 projects to the App Store and Google Play.</li>
-                            <li>Collaborated effectively with designers, developers, and product managers to meet strict project deadlines.</li>
-                            <li>Demonstrated strong expertise in Flutter, Dart, and reactive programming.</li>
-                        </ul>
-                    </div>
+                    </aside>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Skills Section -->
-    <section class="section" id="skills">
-        <div class="section-container">
-            <div class="section-header fade-up">
-                <span class="section-tag">Expertise</span>
-                <h2 class="section-title">Skills & Languages</h2>
-            </div>
-            <div class="skills-grid fade-up">
-                <div class="skill-category">
-                    <h4><span class="icon">&#128241;</span> Mobile</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Flutter, Dart, iOS/Android</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Swift, SwiftUI</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Kotlin, Java</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Clean Architecture, MVC, MVVM</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h4><span class="icon">&#9881;</span> State Management</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">BLoC</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Riverpod</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Provider</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">GetX</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">RxDart</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Dart Streams</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h4><span class="icon">&#127760;</span> Networking & Realtime</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">REST, JSON</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">WebSockets, Socket.IO</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h4><span class="icon">&#128274;</span> Security</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Auth (JWT / OAuth)</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Keychain / Keystore, SSL Pinning</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Encryption, OWASP Mobile Top 10</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h4><span class="icon">&#128190;</span> Storage</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Hive, SQLite</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">SharedPreferences</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h4><span class="icon">&#9989;</span> Testing & Quality</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Unit / Widget / Integration Tests</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">TDD, Crashlytics</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h4><span class="icon">&#128640;</span> CI/CD & Release</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Git, GitLab CI / GitHub Actions</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">App Store & Play Store</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Signing & Versioning</span>
-                            <span class="skill-percent">100%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="skill-category">
-                    <h4><span class="icon">&#127760;</span> Languages</h4>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">Arabic</span>
-                            <span class="skill-percent">Native</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 100%"></div>
-                        </div>
-                    </div>
-                    <div class="skill-item">
-                        <div class="skill-header">
-                            <span class="skill-name">English</span>
-                            <span class="skill-percent">90%</span>
-                        </div>
-                        <div class="skill-bar">
-                            <div class="skill-progress" style="width: 90%"></div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            <div style="margin-top: 4rem;">
-                <div class="section-header fade-up">
-                    <span class="section-tag">Education</span>
-                    <h2 class="section-title">Academic Background</h2>
-                </div>
-                <div class="education-card fade-up">
-                    <div class="education-icon">&#127891;</div>
-                    <h4>Tishreen University</h4>
-                    <p class="period">2014 - 2020</p>
-                    <p>B.E Computer Engineering and Automatic Control</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- About Section -->
-    <section class="section" id="about">
-        <div class="section-container">
-            <div class="section-header fade-up">
-                <span class="section-tag">About Me</span>
-                <h2 class="section-title">Who Am I?</h2>
-            </div>
-            <div class="about-grid">
-                <div class="about-content fade-up">
-                    <h3>Senior Mobile Developer</h3>
-                    <p>I am a results-driven Senior Mobile Developer specializing in both Flutter (iOS & Android) and native iOS (Swift / SwiftUI), with a proven track record of shipping high-quality, production-ready applications. I bring deep expertise across the full mobile development lifecycle — from architecture and feature delivery to CI/CD, App Store deployment, and performance optimization.</p>
-                    <p>I thrive in cross-functional environments, collaborating closely with design, backend, and AI teams to build seamless user experiences. Whether working in Dart or Swift, I apply clean architecture principles, TDD practices, and scalable code standards to deliver mobile solutions that are fast, reliable, and maintainable.</p>
-                    <a href="assets/Ali_Nezamli.pdf" download class="btn-primary-custom">
-                        <i class="ti-download"></i> Download CV
-                    </a>
-                </div>
-                <div class="about-info fade-up">
-                    <h3>Personal Info</h3>
-                    <ul class="info-list">
-                        <li>
-                            <span class="label">Birthdate</span>
-                            <span class="value">02/01/1996</span>
-                        </li>
-                        <li>
-                            <span class="label">Email</span>
-                            <a href="mailto:alinezamli54@gmail.com" class="value">alinezamli54@gmail.com</a>
-                        </li>
-                        <li>
-                            <span class="label">Phone</span>
-                            <a href="tel:+971586272210" class="value">+ (971) 586272210</a>
-                        </li>
-                        <li>
-                            <span class="label">Location</span>
-                            <span class="value">Arjan - Dubai</span>
-                        </li>
-                    </ul>
-                    <div class="social-links">
-                        <a href="https://www.linkedin.com/in/ali-nezamli-0763b421a/" target="_blank" title="LinkedIn">
-                            <img src="assets/imgs/linkedin-round-svgrepo-com.svg" alt="LinkedIn">
-                        </a>
-                        <!-- <a href="https://gitlab.com/alinezamli54" target="_blank" title="GitLab">
-                            <img src="assets/imgs/gitlab-svgrepo-com-colored.svg" alt="GitLab">
-                        </a> -->
-                         </a>
-                        <a href="https://github.com/Ali-Nezamli" target="_blank" title="GitLab">
-                            <img src="assets/imgs/github.png" alt="GitLab">
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer / Contact -->
-    <footer class="footer" id="contact">
-        <div class="footer-grid">
-            <div class="footer-item">
-                <div class="footer-icon">
-                    <img src="assets/imgs/phone-svgrepo-com.svg" alt="Phone">
-                </div>
-                <div>
-                    <h6>Phone</h6>
-                    <a href="tel:+971586272210">+ (971) 586272210</a>
-                </div>
-            </div>
-            <div class="footer-item">
-                <div class="footer-icon">
-                    <img src="assets/imgs/address-svgrepo-com.svg" alt="Address">
-                </div>
-                <div>
-                    <h6>Address</h6>
-                    <span>Arjan - Dubai</span>
-                </div>
-            </div>
-            <div class="footer-item">
-                <div class="footer-icon">
-                    <img src="assets/imgs/email-svgrepo-com.svg" alt="Email">
-                </div>
-                <div>
-                    <h6>Email</h6>
+        <!-- Contact -->
+        <section class="contact" id="contact">
+            <div class="contact-glow"></div>
+            <div class="container contact-inner">
+                <span class="section-tag reveal">Contact</span>
+                <h2 class="contact-title split-words">Let's build your <span class="grad-text">next app.</span></h2>
+                <p class="contact-sub reveal">Have a project in mind, a role to fill, or just want to say hi? My inbox is always open.</p>
+                <div class="email-big reveal">
                     <a href="mailto:alinezamli54@gmail.com">alinezamli54@gmail.com</a>
+                    <button class="copy-btn" id="copyEmail" data-email="alinezamli54@gmail.com"><svg class="ico"><use href="#i-copy"/></svg> Copy</button>
+                </div>
+                <div class="contact-actions reveal">
+                    <a href="tel:+971586272210" class="btn btn-ghost magnetic"><svg class="ico"><use href="#i-phone"/></svg> +971 58 627 2210</a>
+                    <a href="https://www.linkedin.com/in/ali-nezamli-0763b421a/" target="_blank" rel="noopener" class="btn btn-ghost magnetic"><svg class="ico-fill"><use href="#i-linkedin"/></svg> LinkedIn</a>
                 </div>
             </div>
-            <div class="footer-social">
-                <a href="https://www.linkedin.com/in/ali-nezamli-0763b421a/" target="_blank" title="LinkedIn">
-                    <img src="assets/imgs/linkedin-round-svgrepo-com.svg" alt="LinkedIn">
-                </a>
-                <a href="https://gitlab.com/alinezamli54" target="_blank" title="GitLab">
-                    <img src="assets/imgs/gitlab-svgrepo-com-colored.svg" alt="GitLab">
-                </a>
+
+            <footer class="footer">
+                <div class="container footer-inner">
+                    <span>© <span id="year">2026</span> Ali Nezamli · Arjan, Dubai</span>
+                    <div class="socials">
+                        <a class="social" href="https://www.linkedin.com/in/ali-nezamli-0763b421a/" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="ico-fill"><use href="#i-linkedin"/></svg></a>
+                        <a class="social" href="https://github.com/Ali-Nezamli" target="_blank" rel="noopener" aria-label="GitHub"><svg class="ico-fill"><use href="#i-github"/></svg></a>
+                        <a class="social" href="https://gitlab.com/alinezamli54" target="_blank" rel="noopener" aria-label="GitLab"><img src="assets/imgs/gitlab-svgrepo-com-colored.svg" alt=""></a>
+                    </div>
+                    <a href="#home" class="to-top">Back to top <svg class="ico"><use href="#i-up"/></svg></a>
+                </div>
+            </footer>
+        </section>
+    </main>
+
+    <!-- Project modal -->
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-backdrop" data-close></div>
+        <div class="modal-panel" id="modalPanel">
+            <button class="modal-close" data-close aria-label="Close"><svg class="ico"><use href="#i-x"/></svg></button>
+            <div class="modal-media"><img id="modalImg" src="" alt=""></div>
+            <div class="modal-info">
+                <span class="section-tag" id="modalIndex">01</span>
+                <h3 id="modalTitle"></h3>
+                <div class="project-tags" id="modalTags"></div>
+                <p id="modalDesc"></p>
+                <div class="store-links">
+                    <a class="store-btn" id="modalIos" target="_blank" rel="noopener"><img src="assets/imgs/appstore.png" alt=""><span><small>Download on the</small>App Store</span></a>
+                    <a class="store-btn" id="modalAndroid" target="_blank" rel="noopener"><img src="assets/imgs/playstore.webp" alt=""><span><small>Get it on</small>Google Play</span></a>
+                </div>
+                <div class="modal-nav">
+                    <button id="modalPrev">← Previous</button>
+                    <button id="modalNext">Next →</button>
+                </div>
             </div>
         </div>
-    </footer>
+    </div>
 
-    <!-- Scripts -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
-    <script>
-        // Navbar scroll effect
-        const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
-            if (window.scrollY > 50) {
-                navbar.classList.add('scrolled');
-            } else {
-                navbar.classList.remove('scrolled');
-            }
-        });
+    <div class="toast" id="toast" role="status"><svg class="ico"><use href="#i-check"/></svg> Email copied to clipboard</div>
 
-        // Mobile menu toggle
-        const mobileToggle = document.getElementById('mobileToggle');
-        const navMenu = document.getElementById('navMenu');
-        mobileToggle.addEventListener('click', () => {
-            navMenu.classList.toggle('active');
-        });
-
-        // Close mobile menu on link click
-        document.querySelectorAll('.navbar-nav-custom a').forEach(link => {
-            link.addEventListener('click', () => {
-                navMenu.classList.remove('active');
-            });
-        });
-
-        // Active nav link on scroll
-        const sections = document.querySelectorAll('section[id], .hero');
-        const navLinks = document.querySelectorAll('.navbar-nav-custom a');
-
-        window.addEventListener('scroll', () => {
-            let current = '';
-            sections.forEach(section => {
-                const sectionTop = section.offsetTop - 100;
-                if (window.scrollY >= sectionTop) {
-                    current = section.getAttribute('id') || 'home';
-                }
-            });
-
-            navLinks.forEach(link => {
-                link.classList.remove('active');
-                if (link.getAttribute('href') === '#' + current) {
-                    link.classList.add('active');
-                }
-            });
-        });
-
-        // Fade-up animation on scroll
-        const fadeElements = document.querySelectorAll('.fade-up');
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -50px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                }
-            });
-        }, observerOptions);
-
-        fadeElements.forEach(el => observer.observe(el));
-
-        // Skill bar animation
-        const skillBars = document.querySelectorAll('.skill-progress');
-        const skillObserver = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    const width = entry.target.style.width;
-                    entry.target.style.width = '0';
-                    setTimeout(() => {
-                        entry.target.style.width = width;
-                    }, 100);
-                }
-            });
-        }, { threshold: 0.5 });
-
-        skillBars.forEach(bar => skillObserver.observe(bar));
-    </script>
+    <script src="assets/js/main.js"></script>
 </body>
 </html>
